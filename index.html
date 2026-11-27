@@ -51,7 +51,6 @@ button.on,button:hover{background:rgba(56,225,255,.15);border-color:var(--neon)}
   <div class="row" style="margin-top:8px">
     <button id="modo" class="on">Modo noche neón</button>
     <button id="giro" class="on">Giro automático</button>
-    <button id="borrar">Cambiar token</button>
   </div>
   <div id="estado">Cargando…</div>
 </div>
@@ -76,7 +75,7 @@ const $ = s => document.querySelector(s);
 const estado = t => $('#estado').textContent = t;
 
 let KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IjJidlNTdkl0TW90anhoNmciLCJqdGkiOiJiYWEyNjMyOS01NzE4LTQzMzAtYjMyYS01Y2M1ZTFhM2UxZGEiLCJpZCI6NTU4MTM0LCJzdWIiOiJiYW1ib2xlbzNkIiwiaXNzIjoiaHR0cHM6Ly9hcGkuY2VzaXVtLmNvbSIsImF1ZCI6Im10bi10dWN1bWFuLTNkIGdpdGh1YiBwYWdlcyIsImlhdCI6MTc5NTc4NTY2OH0.Insjx-wlzOvFEnxVOUg8_-Ka9PElNVH0QW544Bi9pRQ';
-$('#borrar').onclick = () => { try{localStorage.removeItem('mtn-ionkey')}catch(e){}; location.reload(); };
+
 if (!KEY) {
   $('#clave').hidden = false;
   $('#clave form').onsubmit = ev => { ev.preventDefault(); const k = ev.target.k.value.trim(); try{localStorage.setItem('mtn-ionkey',k)}catch(e){}; KEY=k; $('#clave').hidden=true; start(); };
